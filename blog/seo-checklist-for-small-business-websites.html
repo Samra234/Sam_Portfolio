@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical SEO &amp; Google Search Console Launch Checklist | SAMRA.DEV</title>
+  <meta name="description" content="Complete technical SEO checklist for small business websites: XML sitemaps, robots.txt, semantic headings, OpenGraph metadata, canonical URLs, and Search Console indexing.">
+  <link rel="icon" href="/assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1410868323930404"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">S</div>
+        <span>SAMRA<span class="text-gradient">.DEV</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../services.html" class="nav-link">Services</a>
+        <a href="../portfolio.html" class="nav-link">Portfolio</a>
+        <a href="../blog.html" class="nav-link active">Guides</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+        <a href="../contact.html" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Let's Work Together</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 9rem; padding-bottom: 6rem;">
+      <div class="container">
+        <article class="article-container">
+          <div style="margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-dim);">
+            <a href="../index.html" style="color: var(--text-muted);">Home</a> /
+            <a href="../blog.html" style="color: var(--text-muted);">Guides</a> /
+            <span style="color: var(--accent-blue);">Technical SEO Checklist</span>
+          </div>
+
+          <h1 style="margin-bottom: 1rem;">Complete Technical SEO &amp; Google Search Console Checklist for Small Business Websites</h1>
+
+          <div class="article-meta">
+            <span>By Samra</span>
+            <span class="sep">·</span>
+            <span>Technical SEO</span>
+            <span class="sep">·</span>
+            <span>Updated November 2026</span>
+            <span class="sep">·</span>
+            <span>10 min read</span>
+          </div>
+
+          <div class="toc-box">
+            <h3>Table of Contents</h3>
+            <ol>
+              <li><a href="#crawlability">1. Crawlability: <code>robots.txt</code> &amp; <code>sitemap.xml</code></a></li>
+              <li><a href="#onpage-metadata">2. On-Page Metadata &amp; Semantic Heading Hierarchy</a></li>
+              <li><a href="#content-quality">3. Avoiding "Thin Content" &amp; AdSense Quality Flags</a></li>
+              <li><a href="#search-console">4. Verifying &amp; Submitting to Google Search Console</a></li>
+            </ol>
+          </div>
+
+          <div class="article-prose">
+            <p>
+              Launching a brand-new business website without technical SEO foundations is like opening a storefront without putting a sign on the street. Even the cleanest visual design will struggle to rank in Google Search—or pass automated quality reviews—if search crawlers cannot discover your pages, understand each page's topic, and verify site ownership.
+            </p>
+
+            <h2 id="crawlability">1. Crawlability: <code>robots.txt</code> &amp; <code>sitemap.xml</code></h2>
+            <p>
+              Search engines start by reading two small files at the root of your domain:
+            </p>
+            <ul>
+              <li><strong><code>robots.txt</code>:</strong> Tells crawlers which paths are open for indexing and points directly to your XML sitemap.</li>
+              <li><strong><code>sitemap.xml</code>:</strong> Lists every canonical URL on your domain alongside last-modified timestamps so Google discovers deep subpages (like blog posts and case studies) immediately.</li>
+            </ul>
+
+            <div class="code-block">
+# Example robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://samdevweb.netlify.app/sitemap.xml
+            </div>
+
+            <p>
+              Make sure every URL inside <code>sitemap.xml</code> matches the exact live protocol (<code>https://</code>) and hostname of your production site. Mixing <code>http://</code>, <code>www</code>, and non-<code>www</code> URLs splits indexing signals and creates duplicate canonical warnings.
+            </p>
+
+            <h2 id="onpage-metadata">2. On-Page Metadata &amp; Semantic Heading Hierarchy</h2>
+            <p>
+              Every HTML document should follow a strict semantic hierarchy:
+            </p>
+            <ol>
+              <li><strong>One Unique <code>&lt;h1&gt;</code> Per Page:</strong> Describe the page's core topic clearly using natural human language.</li>
+              <li><strong>Logical Subheadings (<code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>):</strong> Break long guides and service descriptions into scannable sections without skipping heading levels.</li>
+              <li><strong>Unique Title &amp; Meta Description:</strong> Keep titles around 50–60 characters and meta descriptions between 135–160 characters so search snippets never truncate mid-sentence.</li>
+              <li><strong>Descriptive Image Alt Text:</strong> Screen readers and image search crawlers rely on concise <code>alt</code> attributes rather than filenames like <code>IMG_1023.png</code>.</li>
+            </ol>
+
+            <h2 id="content-quality">3. Avoiding "Thin Content" &amp; Quality Flags</h2>
+            <p>
+              Both Google Search's Helpful Content system and Google AdSense evaluate whether pages provide substantial, original value rather than thin promotional shells. If your site consists only of 150-word service cards, consider expanding with:
+            </p>
+            <ul>
+              <li>Detailed technical guides and tutorials answering real questions your clients ask.</li>
+              <li>In-depth project case studies explaining challenges, trade-offs, and technical architecture.</li>
+              <li>Comprehensive FAQ sections, transparent privacy disclosures, and clear author profiles.</li>
+            </ul>
+
+            <h2 id="search-console">4. Verifying &amp; Submitting to Google Search Console</h2>
+            <p>
+              Once your site is live on HTTPS:
+            </p>
+            <ol>
+              <li>Add your property in Google Search Console using either an HTML verification file in the root directory or a <code>&lt;meta name="google-site-verification"&gt;</code> tag inside <code>&lt;head&gt;</code>.</li>
+              <li>Submit <code>/sitemap.xml</code> under the Sitemaps tab and confirm the status reads "Success".</li>
+              <li>Run URL Inspection on your homepage and key guides to request priority indexing and check mobile rendering screenshots.</li>
+            </ol>
+          </div>
+
+          <div class="author-bio-card">
+            <img src="/assets/profile.jpg" onerror="this.onerror=null; this.src='/assets/logo/logo.svg';" alt="Samra - Web & App Developer" style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--accent-blue);" referrerPolicy="no-referrer">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Written by Samra</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 0.65rem;">Want your business website audited for technical SEO, sitemaps, and Search Console setup? Let's get your site indexed cleanly.</p>
+              <a href="../contact.html?service=seo" style="color: var(--accent-blue); font-weight: 600; font-size: 0.9rem;">Book an SEO &amp; Launch Audit →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Samra | Web &amp; App Developer. All rights reserved.</div>
+        <div>
+          <a href="../blog.html" style="color: var(--accent-blue);">All Guides</a> ·
+          <a href="../privacy-policy.html" style="color: var(--text-muted);">Privacy Policy</a> ·
+          <a href="../terms.html" style="color: var(--text-muted);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/navigation.js"></script>
+</body>
+</html>

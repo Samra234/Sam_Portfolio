@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Android App Architecture with Kotlin, MVVM &amp; Firebase | SAMRA.DEV</title>
+  <meta name="description" content="Practical engineering guide to structuring scalable Android applications using Kotlin, MVVM, Coroutines, StateFlow, Room offline cache, and Firebase Firestore.">
+  <link rel="icon" href="/assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1410868323930404"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">S</div>
+        <span>SAMRA<span class="text-gradient">.DEV</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../services.html" class="nav-link">Services</a>
+        <a href="../portfolio.html" class="nav-link">Portfolio</a>
+        <a href="../blog.html" class="nav-link active">Guides</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+        <a href="../contact.html" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Let's Work Together</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 9rem; padding-bottom: 6rem;">
+      <div class="container">
+        <article class="article-container">
+          <div style="margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-dim);">
+            <a href="../index.html" style="color: var(--text-muted);">Home</a> /
+            <a href="../blog.html" style="color: var(--text-muted);">Guides</a> /
+            <span style="color: var(--accent-purple);">Kotlin &amp; Firebase Android Architecture</span>
+          </div>
+
+          <h1 style="margin-bottom: 1rem;">Modern Android App Architecture with Kotlin, MVVM &amp; Firebase Firestore</h1>
+
+          <div class="article-meta">
+            <span>By Samra</span>
+            <span class="sep">·</span>
+            <span>Android &amp; Kotlin</span>
+            <span class="sep">·</span>
+            <span>Updated November 2026</span>
+            <span class="sep">·</span>
+            <span>11 min read</span>
+          </div>
+
+          <div class="toc-box">
+            <h3>Table of Contents</h3>
+            <ol>
+              <li><a href="#why-mvvm">Why Clean Layer Separation Matters in Android</a></li>
+              <li><a href="#ui-state">Designing Unidirectional UI State with StateFlow</a></li>
+              <li><a href="#repository-pattern">Connecting Firebase Firestore via Repository Pattern</a></li>
+              <li><a href="#offline-first">Offline-First Reliability with Room &amp; Firestore Cache</a></li>
+              <li><a href="#security-rules">Protecting User Data with Firestore Security Rules</a></li>
+            </ol>
+          </div>
+
+          <div class="article-prose">
+            <p>
+              Building a small Android prototype in a single Activity is easy. Building a production mobile application—such as a health and nutrition tracker, a delivery client, or a booking companion—that survives screen rotations, flaky cellular connections, and new feature requests requires clean architecture from day one.
+            </p>
+            <p>
+              This guide explains the exact Kotlin + MVVM + Firebase architecture we use when engineering native Android apps, with practical patterns you can adopt immediately in Android Studio.
+            </p>
+
+            <h2 id="why-mvvm">1. Why Clean Layer Separation Matters in Android</h2>
+            <p>
+              When database queries, network callbacks, and UI rendering logic live inside the same Activity or Fragment, three problems appear quickly: configuration changes lose screen state, testing business logic requires booting an emulator, and memory leaks occur when background tasks outlive views.
+            </p>
+            <p>
+              Recommended Android architecture separates responsibilities into three clear layers:
+            </p>
+            <ul>
+              <li><strong>UI Layer (Views / Jetpack Compose + ViewModels):</strong> Renders immutable state snapshots and forwards user actions (button taps, form edits) to the ViewModel.</li>
+              <li><strong>Domain / Use-Case Layer (Optional for larger apps):</strong> Encapsulates reusable business rules such as daily calorie calculations or order validation.</li>
+              <li><strong>Data Layer (Repositories + Data Sources):</strong> Coordinates remote APIs (Firebase Firestore, Retrofit) and local storage (Room, DataStore) behind clean Kotlin suspend functions and Flows.</li>
+            </ul>
+
+            <h2 id="ui-state">2. Designing Unidirectional UI State with StateFlow</h2>
+            <p>
+              Instead of scattering five separate <code>LiveData</code> properties across a screen, combine the screen's loading, success, and error states into a single sealed interface or immutable data class exposed via <code>StateFlow</code>:
+            </p>
+
+            <div class="code-block">
+sealed interface NutritionUiState {
+    data object Loading : NutritionUiState
+    data class Success(
+        val dailyCalories: Int,
+        val calorieTarget: Int,
+        val meals: List&lt;MealEntry&gt;
+    ) : NutritionUiState
+    data class Error(val message: String) : NutritionUiState
+}
+
+class NutritionViewModel(
+    private val repository: NutritionRepository
+) : ViewModel() {
+
+    val uiState: StateFlow&lt;NutritionUiState&gt; = repository
+        .observeTodayMeals()
+        .map&lt;List&lt;MealEntry&gt;, NutritionUiState&gt; { meals -&gt;
+            NutritionUiState.Success(
+                dailyCalories = meals.sumOf { it.calories },
+                calorieTarget = 2100,
+                meals = meals
+            )
+        }
+        .catch { e -&gt; emit(NutritionUiState.Error(e.message ?: "Unable to sync meals")) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = NutritionUiState.Loading
+        )
+}
+            </div>
+
+            <p>
+              Using <code>SharingStarted.WhileSubscribed(5_000)</code> keeps upstream Firestore listeners alive for 5 seconds across quick screen rotations without wasting battery when the user backgrounds the app.
+            </p>
+
+            <h2 id="repository-pattern">3. Connecting Firebase Firestore via Repository Pattern</h2>
+            <p>
+              Your UI and ViewModels should never import <code>com.google.firebase.firestore</code> directly. Wrapping Firestore inside a Repository interface makes your ViewModels completely framework-agnostic and easy to unit-test with fake repositories:
+            </p>
+
+            <div class="code-block">
+class FirebaseNutritionRepository(
+    private val firestore: FirebaseFirestore,
+    private val auth: FirebaseAuth
+) : NutritionRepository {
+
+    override fun observeTodayMeals(): Flow&lt;List&lt;MealEntry&gt;&gt; = callbackFlow {
+        val uid = auth.currentUser?.uid
+        if (uid == null) {
+            close(IllegalStateException("User not authenticated"))
+            return@callbackFlow
+        }
+
+        val registration = firestore.collection("users")
+            .document(uid)
+            .collection("meals")
+            .orderBy("timestamp", Query.Direction.DESCENDING)
+            .addSnapshotListener { snapshot, error -&gt;
+                if (error != null) {
+                    close(error)
+                    return@addSnapshotListener
+                }
+                val meals = snapshot?.toObjects(MealEntry::class.java).orEmpty()
+                trySend(meals)
+            }
+
+        awaitClose { registration.remove() }
+    }
+}
+            </div>
+
+            <h2 id="offline-first">4. Offline-First Reliability with Room &amp; Firestore Cache</h2>
+            <p>
+              Mobile users frequently open apps in elevators, basements, or areas with weak cellular signals. If an app shows an empty spinner whenever connectivity drops, retention plummets.
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Storage Option</th>
+                    <th>Best Use Case</th>
+                    <th>Offline Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Firestore Persistence</strong></td>
+                    <td>Real-time synced collections, user profiles, meal logs</td>
+                    <td>Automatic local disk cache + queued writes when offline</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Room SQLite</strong></td>
+                    <td>Complex relational queries, large static food catalogs</td>
+                    <td>Deterministic local SQL queries with zero network dependency</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Jetpack DataStore</strong></td>
+                    <td>User preferences, theme selection, onboarding flags</td>
+                    <td>Asynchronous type-safe key-value storage</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="security-rules">5. Protecting User Data with Firestore Security Rules</h2>
+            <p>
+              One of the most common mistakes in Firebase mobile apps is leaving Firestore rules open in test mode. Every production app must enforce strict owner-scoped authorization on the server side so authenticated users can read and write only their own documents:
+            </p>
+
+            <div class="code-block">
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == userId;
+    }
+  }
+}
+            </div>
+
+            <div class="callout-box">
+              <h4>Production Tip</h4>
+              <p>
+                Pair user-scoped security rules with Firebase App Check before publishing to Google Play. App Check verifies that incoming Firestore requests originate strictly from your genuine signed Android binary rather than tampered scripts.
+              </p>
+            </div>
+          </div>
+
+          <div class="author-bio-card">
+            <img src="/assets/profile.jpg" onerror="this.onerror=null; this.src='/assets/logo/logo.svg';" alt="Samra - Web & App Developer" style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--accent-purple);" referrerPolicy="no-referrer">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Written by Samra</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 0.65rem;">Need a custom Android app built with Kotlin and Firebase? Explore our <a href="../projects/android-app.html" style="color: var(--accent-purple);">Nutrition App Case Study</a> or request a tailored architecture estimate.</p>
+              <a href="../contact.html?service=android-app" style="color: var(--accent-purple); font-weight: 600; font-size: 0.9rem;">Request an Android App Quote →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Samra | Web &amp; App Developer. All rights reserved.</div>
+        <div>
+          <a href="../blog.html" style="color: var(--accent-blue);">All Guides</a> ·
+          <a href="../privacy-policy.html" style="color: var(--text-muted);">Privacy Policy</a> ·
+          <a href="../terms.html" style="color: var(--text-muted);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/navigation.js"></script>
+</body>
+</html>

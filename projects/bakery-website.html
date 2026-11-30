@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust Bakers & Sweets Website Case Study | Samra Portfolio</title>
+  <meta name="description" content="Case study of Trust Bakers & Sweets website built by Samra featuring cake catalogs, pastry showcases, and WhatsApp order dispatches.">
+  <link rel="icon" href="/assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1410868323930404"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">S</div>
+        <span>SAMRA<span class="text-gradient">.DEV</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../services.html" class="nav-link">Services</a>
+        <a href="../portfolio.html" class="nav-link active">Portfolio</a>
+        <a href="../blog.html" class="nav-link">Guides</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+        <a href="../contact.html" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Let's Work Together</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 9rem;">
+      <div class="container">
+        <!-- Breadcrumbs -->
+        <div style="margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-dim);">
+          <a href="../index.html" style="color: var(--text-muted);">Home</a> / 
+          <a href="../portfolio.html" style="color: var(--text-muted);">Portfolio</a> / 
+          <span style="color: var(--accent-blue);">Trust Bakers &amp; Sweets</span>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+          <span class="badge-client">Client Work</span>
+          <span class="tech-tag">Bakery &amp; Food</span>
+        </div>
+
+        <h1 style="margin-bottom: 1.5rem;">Trust Bakers &amp; Sweets Website</h1>
+
+        <!-- Project Hero Screenshot -->
+        <div class="glass-card" style="padding: 0; overflow: hidden; margin-bottom: 3rem; border-color: rgba(245, 158, 11, 0.3);">
+          <img src="/assets/projects/bakery.jpg" onerror="this.onerror=null; this.src='/assets/projects/bakery.svg';" alt="Trust Bakers & Sweets Website Mockup" style="width: 100%; height: auto; max-height: 520px; object-fit: cover;" referrerPolicy="no-referrer">
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 4rem;">
+          <div class="glass-card article-prose" style="grid-column: span 2;">
+            <h2 style="margin-top: 0;">Project Overview &amp; Business Challenge</h2>
+            <p>
+              Trust Bakers &amp; Sweets needed a modern, high-converting digital storefront to showcase their handcrafted celebration cakes, fresh morning pastries, and traditional mithai. Previously, customers relied exclusively on social media messages and phone calls—leading to frequent delays during weekend rushes when staff had to ask repeatedly for cake flavors, weights, delivery addresses, and custom message text.
+            </p>
+            <p>
+              Our goal was to replace fragmented phone inquiries with an intuitive, fast-loading web catalog that organizes seasonal collections clearly and captures complete custom cake orders ready for instant counter confirmation.
+            </p>
+
+            <h3>Key Engineering &amp; UX Solutions Delivered</h3>
+            <ul>
+              <li><strong>Custom Cake Reservation Builder:</strong> An interactive form enabling buyers to select base flavor, weight tier (1 lb to 5+ lbs), eggless/dietary preferences, pickup date, and custom greeting inscription before submitting.</li>
+              <li><strong>Structured WhatsApp Order Dispatch:</strong> JavaScript formats all chosen product specifications into a clean, line-by-line WhatsApp message payload via <code>wa.me</code> so bakery staff receive error-free order summaries in one tap.</li>
+              <li><strong>Mobile-First Visual Menu Grid:</strong> Categorized browsing across Signature Cakes, Cupcakes &amp; Brownies, Traditional Sweets, and Gift Hampers—optimized for one-handed smartphone scrolling.</li>
+              <li><strong>Edge CDN Optimization:</strong> Deployed on Netlify with compressed photography, semantic HTML5 headings, and zero bloated third-party plugins so pages render rapidly even on slower mobile connections.</li>
+            </ul>
+
+            <h3>Architecture &amp; Technical Takeaways</h3>
+            <p>
+              Rather than burdening a local bakery with expensive monthly e-commerce subscriptions or complex backend databases, a static-first architecture paired with client-side validation and direct WhatsApp handoff kept maintenance costs virtually zero while giving the client total ownership over their menu updates. For a deeper look at how this pattern works, read our guide on <a href="../blog/whatsapp-ordering-for-restaurants-and-bakeries.html">increasing direct bakery orders with WhatsApp automation</a>.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="glass-card">
+              <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Project Specifications</h3>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
+                <div><strong>Client:</strong> Trust Bakers &amp; Sweets</div>
+                <div><strong>Category:</strong> Bakery &amp; Confectionery</div>
+                <div><strong>Role:</strong> Lead Developer &amp; UI Designer</div>
+                <div><strong>Hosting:</strong> Netlify Global CDN</div>
+                <div><strong>Key Flow:</strong> Custom Cake Builder → WhatsApp</div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Technologies Used</h3>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Netlify</span>
+                <span class="tech-tag">WhatsApp API</span>
+              </div>
+            </div>
+
+            <a href="../contact.html?service=web-development" class="btn btn-primary" style="width: 100%;">Hire Me for Similar Website →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Samra | Web &amp; App Developer. All rights reserved.</div>
+        <div>
+          <a href="../portfolio.html" style="color: var(--accent-blue);">← Back to Portfolio</a> ·
+          <a href="../blog.html" style="color: var(--text-muted);">Guides</a> ·
+          <a href="../privacy-policy.html" style="color: var(--text-muted);">Privacy Policy</a> ·
+          <a href="../terms.html" style="color: var(--text-muted);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploying Fast Websites to Netlify with GitHub CI/CD | SAMRA.DEV</title>
+  <meta name="description" content="Step-by-step guide to deploying static and Vite websites to Netlify using GitHub CI/CD, custom domains, HTTPS SSL, caching rules, and security headers.">
+  <link rel="icon" href="/assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1410868323930404"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">S</div>
+        <span>SAMRA<span class="text-gradient">.DEV</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../services.html" class="nav-link">Services</a>
+        <a href="../portfolio.html" class="nav-link">Portfolio</a>
+        <a href="../blog.html" class="nav-link active">Guides</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+        <a href="../contact.html" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Let's Work Together</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 9rem; padding-bottom: 6rem;">
+      <div class="container">
+        <article class="article-container">
+          <div style="margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-dim);">
+            <a href="../index.html" style="color: var(--text-muted);">Home</a> /
+            <a href="../blog.html" style="color: var(--text-muted);">Guides</a> /
+            <span style="color: var(--accent-emerald);">Netlify &amp; GitHub CI/CD Guide</span>
+          </div>
+
+          <h1 style="margin-bottom: 1rem;">Deploying Fast Websites to Netlify with GitHub CI/CD, Custom Domains &amp; Security Headers</h1>
+
+          <div class="article-meta">
+            <span>By Samra</span>
+            <span class="sep">·</span>
+            <span>Deployment &amp; DevOps</span>
+            <span class="sep">·</span>
+            <span>Updated November 2026</span>
+            <span class="sep">·</span>
+            <span>8 min read</span>
+          </div>
+
+          <div class="toc-box">
+            <h3>Table of Contents</h3>
+            <ol>
+              <li><a href="#why-netlify">Why Git-Driven Edge Hosting Beats Manual FTP Uploads</a></li>
+              <li><a href="#netlify-toml">Writing a Clean <code>netlify.toml</code> Configuration</a></li>
+              <li><a href="#security-headers">Essential HTTP Security &amp; Caching Headers</a></li>
+              <li><a href="#custom-domains">Connecting Custom Domains &amp; Automated SSL</a></li>
+              <li><a href="#common-pitfalls">Fixing Common Netlify Deployment Errors</a></li>
+            </ol>
+          </div>
+
+          <div class="article-prose">
+            <p>
+              Uploading modified HTML and CSS files manually over FTP is fragile, slow, and prone to broken assets. Modern teams rely on Git-based continuous deployment (CI/CD), where pushing a commit to GitHub automatically triggers a clean build, generates a live preview URL for testing, and deploys atomically to a global Content Delivery Network (CDN).
+            </p>
+
+            <h2 id="why-netlify">1. Why Git-Driven Edge Hosting Beats Manual FTP Uploads</h2>
+            <p>
+              When a site runs on Netlify connected to GitHub, every deployment is immutable and atomic:
+            </p>
+            <ul>
+              <li><strong>Zero-Downtime Rollouts:</strong> Your new build is verified before edge routing switches over, so visitors never see half-uploaded pages.</li>
+              <li><strong>Instant Rollbacks:</strong> If a new layout introduces a visual regression, you can restore the previous working production build in a single click.</li>
+              <li><strong>Pull Request Previews:</strong> Clients can review upcoming website updates on a private staging URL before merging changes to the main branch.</li>
+            </ul>
+
+            <h2 id="netlify-toml">2. Writing a Clean <code>netlify.toml</code> Configuration</h2>
+            <p>
+              Keeping your build instructions inside version control via <code>netlify.toml</code> ensures reproducible builds across every environment. Here is a practical configuration for static or Vite-powered multi-page websites:
+            </p>
+
+            <div class="code-block">
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+            </div>
+
+            <h2 id="security-headers">3. Essential HTTP Security &amp; Caching Headers</h2>
+            <p>
+              Configuring HTTP headers properly protects your visitors and dramatically improves repeat page-load speed:
+            </p>
+            <ul>
+              <li><code>X-Content-Type-Options: nosniff</code> prevents browsers from MIME-sniffing files away from their declared content type.</li>
+              <li><code>Referrer-Policy: strict-origin-when-cross-origin</code> protects user privacy on outbound links while preserving analytics origin reporting.</li>
+              <li><code>Cache-Control: public, max-age=31536000, immutable</code> tells browsers to cache hashed Vite CSS/JS bundles and images locally for a full year, reducing bandwidth usage.</li>
+            </ul>
+
+            <h2 id="custom-domains">4. Connecting Custom Domains &amp; Automated SSL</h2>
+            <p>
+              Whether you start on a <code>.netlify.app</code> subdomain or connect a branded <code>.com</code> domain, always configure DNS records cleanly:
+            </p>
+            <ol>
+              <li>Add an <strong>ALIAS / ANAME</strong> record (or Netlify DNS nameservers) for your apex domain pointing to Netlify's load balancer, and a <strong>CNAME</strong> record for <code>www</code> pointing to your Netlify site hostname.</li>
+              <li>Wait for DNS propagation and issue a free <strong>Let's Encrypt TLS/SSL certificate</strong> directly in Netlify Domain Management.</li>
+              <li>Verify that <code>http://</code> traffic redirects automatically to <code>https://</code> and confirm your canonical domain matches your <code>sitemap.xml</code> entries.</li>
+            </ol>
+
+            <h2 id="common-pitfalls">5. Fixing Common Netlify Deployment Errors</h2>
+            <p>
+              If your build fails or pages return 404 after publishing, check these three items first:
+            </p>
+            <ul>
+              <li><strong>Missing Multi-Page Inputs in Vite:</strong> By default, Vite only bundles <code>index.html</code>. If your project has <code>about.html</code>, <code>services.html</code>, or nested <code>blog/*.html</code> files, list every HTML entry inside <code>build.rollupOptions.input</code> in <code>vite.config.ts</code>.</li>
+              <li><strong>Case-Sensitive File Paths:</strong> Linux build containers are case-sensitive. A reference to <code>/assets/Logo.svg</code> fails if the file on disk is <code>logo.svg</code>.</li>
+              <li><strong>Unreferenced Static Assets:</strong> Non-module scripts (<code>&lt;script src="/js/main.js"&gt;</code>) should live in <code>public/</code> or be explicitly copied into <code>dist/</code> during the build step.</li>
+            </ul>
+
+            <div class="callout-box">
+              <h4>Need Help Setting Up Automated Deployment?</h4>
+              <p>
+                Every website we deliver includes full GitHub repository setup, automated Netlify CI/CD configuration, SSL activation, and Google Search Console sitemap verification.
+              </p>
+            </div>
+          </div>
+
+          <div class="author-bio-card">
+            <img src="/assets/profile.jpg" onerror="this.onerror=null; this.src='/assets/logo/logo.svg';" alt="Samra - Web & App Developer" style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--accent-emerald);" referrerPolicy="no-referrer">
+            <div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Written by Samra</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 0.65rem;">Want a fast, zero-maintenance deployment pipeline for your business website? Explore our deployment services or get in touch today.</p>
+              <a href="../contact.html?service=deployment" style="color: var(--accent-emerald); font-weight: 600; font-size: 0.9rem;">Get Deployment Help →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Samra | Web &amp; App Developer. All rights reserved.</div>
+        <div>
+          <a href="../blog.html" style="color: var(--accent-blue);">All Guides</a> ·
+          <a href="../privacy-policy.html" style="color: var(--text-muted);">Privacy Policy</a> ·
+          <a href="../terms.html" style="color: var(--text-muted);">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/navigation.js"></script>
+</body>
+</html>
